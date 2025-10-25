@@ -1,0 +1,106 @@
+/* General Styling */
+body {
+    font-family: "Arial", sans-serif;
+    background-color: #3e1111;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #333;
+}
+
+/* Logout Container Styling */
+.resize {
+    max-height: 5px;
+
+}
+.logout-container {
+    text-align: center;
+    background-color: #867143;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 90%;
+}
+
+.logout-container h1 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #ffe4d8;
+}
+
+.logout-container p {
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+
+/* Button Group */
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Confirm Button */
+.confirm-button {
+    background-color: #dc3545;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+}
+
+.confirm-button:hover {
+    background-color: #b02a37;
+}
+
+/* Cancel Button */
+.cancel-button {
+    background-color: #52853e;
+    color: white;
+    margin-top: 2px;
+    padding: 10px 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.cancel-button:hover {
+    background-color: #3d692d;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .logout-container {
+        padding: 20px;
+    }
+    .button-group {
+        flex-direction: column;
+    }
+    .confirm-button, .cancel-button {
+        width: 100%;
+    }
+}
+.close-btn {
+    right: 10px;
+    background: none;
+    border: none;
+    color: #333;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #d94f4f;}

@@ -1,0 +1,38 @@
+{% load static %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Title</title>
+     <link rel="stylesheet" href="{% static 'css/500.css' %}">
+<style>
+  @font-face {
+    font-family: 'Samim';
+    src: url("{% static 'fonts/Samim.woff2' %}") format('woff2'),
+         url("{% static 'fonts/Samim.woff' %}") format('woff');
+    font-display: swap;
+  }
+</style>
+    <!-- Other meta tags, links to stylesheets, or scripts can go here -->
+
+</head>
+<body>
+
+   <div class="page-container">
+    <img src="{% static 'images/background.jpg' %}" class="background">
+    <!-- Mobile version (with fruit image) -->
+    <div class="mobile-error">
+        <div class="error-container">
+            <div class="error-digit">5</div>
+            <img src="{% static 'images/500.png' %}" alt="Fruit" class="fruit-image">
+            <div class="error-digit">0</div>
+        </div>
+        <h1>مشکلی از طرف سرور پیش آمده</h1>
+        <p>لطفا با پشتیبانی تماس بگیرید 012345689</p>
+
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}

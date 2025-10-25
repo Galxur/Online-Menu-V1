@@ -1,0 +1,101 @@
+{% load static %}
+{% load cart_extras %}
+
+
+{% block content %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اسم رستوران - Menu</title>
+    <link rel="stylesheet" href="{% static 'css/order-history.css' %}">
+  <style>
+  @font-face {
+    font-family: 'Samim';
+    src: url("{% static 'fonts/Samim.woff2' %}") format('woff2'),
+         url("{% static 'fonts/Samim.woff' %}") format('woff');
+    font-display: swap;
+  }
+</style>
+</head>
+<body>
+
+
+{% if user.is_staff %}
+<a class="menu-return" href="{% url 'menu:food-orders-view' %}">لیست سفارشات</a>
+
+
+
+<div class="orders-container">
+  {% for order in orders %}
+    <div class="order-card">
+      <div class="order-header">
+        <div class="order-meta">
+          <span class="order-id">سفارش #{{ order.id }}</span>
+          <span class="order-user">{{ order.user.username }}</span>
+          {% load tz %}
+          {% timezone "Asia/Tehran" %}
+          <span class="order-date">{{ order.created_at}}</span>
+          {% endtimezone %}
+        </div>
+      </div>
+
+      {% if order.message %}
+      <div class="order-notes">
+        <div class="notes-label">یادداشت:</div>
+
+
+<!--                    <span>{{ order.list.0.cart.total_price }}</span>-->
+
+        <p>{{ order.message }}</p>
+      </div>
+      {% endif %}
+
+      <div class="order-items">
+        <h4>محصولات:</h4>
+        <ul>
+          {% for item in order.items.all %}
+            <li class="order-item">
+              <span class="item-name">{{ item.food_item.name }}</span>
+              <span class="item-quantity">× {{ item.quantity }}</span>
+              <span class="item-quantity">({{ item.food_item.price }})</span>
+<!--              <span class="item-price">{{ item.total_price }} تومان</span>-->
+<!--                {% for additional in item.food_item.additionals.all %}-->
+<!--                                {% with existing_additional=item.additional_items.all|get_additional:additional %}-->
+<!--                                    {% if existing_additional.quantity %}-->
+
+<!--                                <span class="additional-item">-->
+<!--                                    {{ additional.label }} <span class="additional-quantity">-->
+<!--                                    {{ existing_additional.quantity|default:0 }}</span>-->
+<!--                                    {% endif %}-->
+<!--                                </span>-->
+<!--                                {% endwith %}-->
+<!--                            {% endfor %}-->
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+<!--      <div class="order-footer">-->
+<!--        <div class="order-total">مجموع: {{ order.price }} تومان</div>-->
+<!--      </div>-->
+    </div>
+  {% empty %}
+    <div class="empty-orders">
+      <img src="https://cdn-icons-png.flaticon.com/512/4076/4076478.png" alt="No orders" class="empty-icon">
+      <p>هیچ سفارشی ثبت نشده است</p>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+<script>
+    window.location.href = "{% url 'menu:not-found' %}";
+
+</script>
+
+{% endif %}
+
+</body>
+</html>
+{% endblock %}

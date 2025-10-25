@@ -1,0 +1,138 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    background-color: #3e1111; /* Dark red background */
+    color: #fff; /* White text color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* SignUp Container */
+.Login {
+    margin-top: 300px;
+    background-color: #867143; /* Warm brown background */
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* Close Button */
+.close-btn {
+    display: block;
+    text-align: right;
+    font-size: 1.5rem;
+    color: #fff; /* White color */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #5f3c2b; /* Darker brown on hover */
+}
+
+/* SignUp Text */
+.login-text {
+    font-size:30px;
+    color: #fff; /* White color */
+    margin-bottom: 20px;
+}
+
+/* Form Styling */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form p {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form label {
+    font-size: 1rem;
+    color: #fff; /* White color */
+    text-align: left;
+}
+
+.form input {
+    padding: 10px;
+    border: 1px solid #5f3c2b; /* Dark brown border */
+    border-radius: 5px;
+    background-color: #484a29; /* Dark olive background */
+    color: #fff; /* White text color */
+    font-size: 1rem;
+}
+
+.form input:focus {
+    border-color: #867143; /* Warm brown border on focus */
+    outline: none;
+}
+
+/* Submit Button */
+.submit {
+    padding: 10px 20px;
+    background-color: #5f3c2b; /* Dark brown */
+    color: #fff; /* White text color */
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.submit:hover {
+    background-color: #484a29; /* Dark olive on hover */
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .Login {
+        padding: 20px;
+    }
+
+    .login-text {
+        font-size: 1.5rem;
+    }
+
+    .form input {
+        font-size: 0.9rem;
+    }
+
+    .submit {
+        font-size: 0.9rem;
+        padding: 8px 16px;
+    }
+
+    .login-text {
+        font-size: 0.8rem;
+    }
+
+}/* Responsive Design */
+@media (max-width: 768px) {
+    .warning-box,
+    .Login {
+        max-width: 90%;
+    }
+
+    .submit {
+        width: auto; /* Adjust button width for smaller devices */
+    }
+}

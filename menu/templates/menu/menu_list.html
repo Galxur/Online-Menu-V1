@@ -1,0 +1,111 @@
+
+{% load static %}
+
+{% block content %}
+<head>
+     <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+</head>
+<style>
+  @font-face {
+    font-family: 'Samim';
+    src: url("{% static 'fonts/Samim.woff2' %}") format('woff2'),
+         url("{% static 'fonts/Samim.woff' %}") format('woff');
+    font-display: swap;
+  }
+</style>
+<body>
+{% if user.is_staff %}
+<div class="cart-container">
+    <h2 class="cart-header">لیست غذاهای موجود</h2>
+
+    <div class="table-responsive" style="margin-bottom:80px;">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th scope="col">غذا</th>
+                    <th scope="col">قیمت</th>
+                    <th scope="col">موجودی</th>
+                    <th scope="col">دسته بندی</th>
+                    <th scope="col">زمان اماده سازی</th>
+                    <th scope="col">آپدیت</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in food_items %}
+                <tr class="tr-separator">
+                    <td class="cart-item-cell">
+                        <div class="d-flex">
+                             {% if item.image and item.image.url %}
+                <img src="{{ item.image.url }}" alt="{{ item.name }}"
+                     onerror="this.onerror=null;this.src='{% static 'images/default.png' %}';"
+                class="cart-item-image">
+            {% else %}
+                <img src="{% static 'images/default.png' %}" alt="Default food image" class="cart-item-image">
+            {% endif %}
+                            <div class="cart-item-info">
+                                <h5 class="cart-item-title">{{ item.name }}</h5>
+                                <p class="cart-item-desc">{{ item.description|truncatechars:50 }}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td data-label="قیمت">{{ item.price }},000</td>
+                    <td data-label="موجودی">
+                        {% if item.is_available %}
+                        <p>موجود است</p>
+                        {% else %}
+                        <p>ناموجود</p>
+                        {% endif %}
+                    </td>
+                    <td data-label="دسته بندی">
+
+                        <p>{{ item.category }}</p>
+
+                    </td>
+
+
+                    <td data-label="زمان اماده سازی">
+                        <p>{{item.preparing_time|time:"H:i"}}</p>
+
+                    </td>
+                    <td>
+                        <a href="{% url 'menu:list-menu-delete' item.id %}" class="btn btn-update">حدف</a>
+
+                        <a href="{% url 'menu:list-menu-update' item.id %}" class="btn btn-update">آپدیت</a>
+
+                        <a href="{% url 'menu:food-additional' item.id %}" class="btn btn-update">
+                            آیتم اضافه</a>
+
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="cart-summary">
+        <div class="row">
+
+    <div id="regis">
+  <a href="{% url 'menu:menu' %}">  ✓ ثبت</a>
+        <a href="{% url 'menu:create_menu_item' %}" >
+          +  اضافه کردن</a>
+
+</div>
+
+        </div>
+    </div>
+
+</div>
+{% else %}
+<script>
+    window.location.href = "{% url 'menu:not-found' %}";
+
+</script>
+{% endif %}
+
+{% endblock %}
+ <script src="{% static 'js/menu4.js' %}"></script>
+
+</body>

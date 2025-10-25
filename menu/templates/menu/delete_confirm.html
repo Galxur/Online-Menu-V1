@@ -1,0 +1,47 @@
+{% load static %}
+
+
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اسم رستوران - Home</title>
+
+     <link rel="stylesheet" href="{% static 'css/delete.css' %}">
+</head>
+<style>
+  @font-face {
+    font-family: 'Samim';
+    src: url("{% static 'fonts/Samim.woff2' %}") format('woff2'),
+         url("{% static 'fonts/Samim.woff' %}") format('woff');
+    font-display: swap;
+  }
+</style>
+<body>
+<div class="confirmation-container">
+    <div class="confirmation-card">
+            <a href="{% url 'menu:view_cart' %}" class="btn cancel-btn">×</a>
+
+        <div class="confirmation-icon">
+
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+            </svg>
+        </div>
+        <h2 class="confirmation-title">تأیید حذف
+                    {{ object.food_item.name }}
+        </h2>
+            <p class="confirmation-message">آیا مطمئن هستید که می‌خواهید این غذا را از لیست سفارشات خود حذف کنید؟</p>
+
+        <form method="post" class="confirmation-actions">
+            {% csrf_token %}
+            <button type="submit" class="btn confirm-btn">بله، حذف شود</button>
+        </form>
+    </div>
+</div>
+
+</body>
+{% endblock %}
+
+

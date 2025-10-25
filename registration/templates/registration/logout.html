@@ -1,0 +1,21 @@
+{% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout Confirmation</title>
+    <link rel="stylesheet" href="{% static 'home/logout.css' %}">
+</head>
+<body>
+    <div class="logout-container">
+        <h1>Logout Confirmation</h1>
+        <p>Are you sure you want to log out of your <strong>{{ user.username }}</strong> account?</p>
+        <div class="button-group">
+                <form method="POST" action="{% url 'registration:logout' %}" class="resize">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="confirm-button">Yes, Log Out</button>
+</form>
+            <a href="{% url 'blog:home' %}" class="cancel-button">Cancel</a>
+        </div>
+    </div>
+</body>
+</html>

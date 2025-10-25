@@ -1,0 +1,119 @@
+{% load cart_extras %}
+
+
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اسم رستوران - Home</title>
+
+     <link rel="stylesheet" href="{% static 'css/order.css' %}">
+    <style>
+  @font-face {
+    font-family: 'Samim';
+    src: url("{% static 'fonts/Samim.woff2' %}") format('woff2'),
+         url("{% static 'fonts/Samim.woff' %}") format('woff');
+    font-display: swap;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="messages">
+    <ul>
+      {% for message in messages %}
+          {% if 'success' in message.tags %}
+                    <li class="success">{{ message }}</li>
+    {% endif %}
+{% endfor %}
+</ul>
+</div>
+    <h2>لیست سفارشات</h2>
+
+                {% if not user.is_staff %}
+<a class="menu-return" href="{% url 'menu:menu' %}">منو ←</a>
+{% endif %}
+
+{% if user.is_staff %}
+
+<a class="menu-return2" href="{% url 'menu:order-history' %}"><img src="{% static 'images/history.png' %}"
+                                                                   alt="تاریخپه" style="height:30px;"></a>
+{% endif %}
+
+{% regroup cart_items by cart as orders_by_cart %}
+
+{% if orders_by_cart %}
+    {% for order in orders_by_cart %}
+        <div class="order-card">
+            <div class="table-header">
+                سفارشات
+
+                <span class="table-number">{{ order.grouper.user.username }}</span>
+            </div>
+<div class="customer-message">
+     پیام مشتری:
+                    <span>{{ order.list.0.cart.message }}</span>
+</div>
+
+            <div class="order-items">
+                {% for item in order.list %}
+                <div class="food-item">
+                    <div>
+                        <span class="food-name">{{ item.food_item.name }}</span>
+                    <span class="food-quantity">تعداد  :  {{ item.quantity }}</span>
+                    <span class="food-quantity">زمان  :  {{ item.added_at }}</span>
+
+                        {% if item.food_item.additionals.all %}
+                        <div class="additionals-container">
+                            {% for additional in item.food_item.additionals.all %}
+                                {% with existing_additional=item.additional_items.all|get_additional:additional %}
+                                    {% if existing_additional.quantity %}
+
+                                <span class="additional-item">
+                                    {{ additional.label }} <span class="additional-quantity">
+                                    {{ existing_additional.quantity|default:0 }}</span>
+                                    {% endif %}
+                                </span>
+                                {% endwith %}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% endfor %}
+                <div class="order-time">
+                زمان ثبت سفارش:
+                      {% load tz %}
+          {% timezone "Asia/Tehran" %}
+                    <span>{{ order.list.0.cart.created_at| date:"H:i" }}</span>
+          {% endtimezone %}
+
+
+            </div>
+                <div class="paid-or-unpaid">
+                <span> وضعیت سفارش : پرداخت شده ✅  /  پرداخت نشده ❌</span>
+                </div>
+                {% if user.is_staff %}
+                <form method="post" action="{% url 'menu:delete-order' order.list.0.cart.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger"> سفارش انجام شد !
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+
+{% if user.is_staff %}
+        <div class="no-orders">هیچ سفارشی فعالی وجود ندارد</div>
+{% else %}
+        <div class="no-orders">هیچ سفارشی ثبت نشده است</div>
+
+{% endif %}
+    {% endif %}
+</body>
+</html>

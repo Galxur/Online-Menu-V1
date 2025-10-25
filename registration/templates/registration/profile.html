@@ -1,0 +1,35 @@
+{% extends "_base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'home/profile.css'%}">
+<div class="messages">
+{% for message in messages %}
+    {% if 'profile_update' in message.tags %}
+                <li class="success">{{ message }}</li>
+{% endif %}
+{% endfor %}
+</div>
+<div class="container">
+    <div class="form-container">
+         <a href="{% url 'blog:home' %}" class="close-btn">&times;</a>
+        <h2>Your profile</h2>
+        <form method="POST" enctype="multipart/form-data" class="post-form">
+    {% csrf_token %}
+     <div class="form-fields">
+    {{ user_form.as_p }}
+         <br>
+    {{ profile_form.as_p }}
+      {% if user.is_authenticated and user.profile.profile_image %}
+         <p>Your current profile picture:</p>
+                <img src="{{ user.profile.profile_image.url }}" alt="Profile Picture" class="profile-picture">
+            {% else %}
+         <p>You don't have a profile picture</p>
+                {% endif %}
+     </div>
+            <button type="submit" class="submit-btn">Submit
+  </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

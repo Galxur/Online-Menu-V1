@@ -1,0 +1,291 @@
+html {
+ direction: rtl;
+            scroll-behavior: smooth; /* Enables smooth scrolling for the whole page */
+        }
+:root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --border-radius: 6px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+                    font-family: 'Samim', sans-serif;
+
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+        content-align:center;
+        vertical-align: middle;
+        align-items: center;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            margin-top:20px;
+
+        }
+
+        .form-header h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-weight:500;
+            margin-bottom: 0.5rem;
+        }
+        .form-header h3 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            font-weight:400;
+            color: #5d6a88;
+
+        }
+
+        .form-header p {
+            color: #5d6a88;
+            font-size: 0.95rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group .helptext {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-top: 0.25rem;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #219653;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #dfe6e9;
+        }
+
+        .errorlist {
+            color: var(--accent-color);
+            list-style: none;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Style the form.as_p output */
+        form p {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+
+
+
+
+form input[type="text"],
+form input[type="number"] {
+padding:8px;
+border:1px groove #555;
+border-radius:8px;
+font-size:18px;
+margin-top:5px;
+}
+
+td {
+font-size:18px;
+
+border:2px outset #2ce4b5;
+border-radius:8px;
+padding:10px;
+margin-top:10px;
+}
+
+form input[type="checkbox"] {
+transform: scale(2);
+margin:5px;
+
+}
+
+select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Optional: change background when focused */
+select:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+
+/* Optional: style only this specific field by its ID */
+#id_category_type {
+    padding: 8px;
+    background-color: #f9f9f9;
+}
+
+.back-to-menu {
+color:#ff4d4d;
+font-size:24px;
+}
+
+.btn-danger {
+background-color: #ff5050;
+width:50%;
+color:white;
+}
+
+.delete-title {
+margin:10px;
+font-weight:400;
+
+}
+
+.form-header2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            margin-top:10px;
+        }
+
+
+
+.messages {
+    list-style: none;
+    padding: 0;
+    margin-bottom:5%;
+
+
+
+    z-index: 9999; /* Ensure messages are on top of everything */
+    width: 90%; /* Full width */
+    border-radius:8px;
+    margin-right:5%;
+    text-align: center; /* Center-align the messages */
+}
+
+/* Individual message items */
+.messages li {
+    display: block; /* Each message on its own line */
+    margin: 10px auto; /* Center the message horizontally */
+    padding: 8px 16px; /* Add padding for better readability */
+    border-radius: 5px; /* Rounded corners */
+    font-size: 1rem; /* Font size */
+    text-align: center; /* Center-align the text */
+    animation: slideIn 0.5s ease-out; /* Optional: Add an animation */
+}
+
+/* Success message style */
+.messages .success {
+    background-color: #d4edda; /* Light green background */
+    color: #155724; /* Dark green text */
+    border: 1px solid #c3e6cb; /* Light green border */
+}
+.message-regis-success {
+background-color: #d4edfa; /* Light green background */
+    color: #155724; /* Dark green text */
+    border: 1px solid #c3e6cb;
+    max-weight:40px;
+    text-decoration:italic;
+    padding : 5px 5px;
+    border-radius:5px;
+
+
+}

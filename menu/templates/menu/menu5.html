@@ -1,0 +1,807 @@
+{% extends '_base.html' %}
+{% load static %}
+{% load humanize %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta name="color-scheme" content="light">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title></title>
+
+     <link rel="stylesheet" href="{% static 'css/menu5-plate.css' %}">
+</head>
+<style>
+  @font-face {
+    font-family: 'Samim';
+    src: url("{% static 'fonts/Samim.woff2' %}") format('woff2'),
+         url("{% static 'fonts/Samim.woff' %}") format('woff');
+    font-display: swap;
+  }
+</style>
+<body>
+{% if has_orders %}
+<div class="menu-return">
+  <a class="menu-icon" href="{% url 'menu:food-orders-view' %}">≡</a>
+  <a class="menu-text" href="{% url 'menu:food-orders-view' %}"> سفارشات شما </a>
+</div>
+{% endif %}
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h2 href="#" class="logo">{{user.username}}</h2>
+            </div>
+        </div>
+</header>
+
+
+ <section class="hero">
+<div class="messages">
+    <ul>
+      {% for message in messages %}
+          {% if 'success-order' in message.tags %}
+                    <li class="success">{{ message }}</li>
+    {% elif 'success' in message.tags %}
+                <li class="success">{{ message }}</li>
+
+        <a class="message-regis-success" href="{% url 'menu:view_cart' %}">ثبت سفارش</a>
+
+
+        {% elif 'success' in message.tags %}
+                    <li class="warning">{{ message }}</li>
+        {% elif 'success' in message.tags %}
+    {% endif %}
+{% endfor %}
+</ul>
+</div>
+
+
+        <div class="container">
+<!--            <h1>به رستوران ما خوش آمدید</h1>-->
+            <h2>بهترین تجربه غذایی شما</h2>
+            <a href="#fast-food-section" class="btn">از منوی زیر انتخاب کنین!</a>
+        </div>
+    </section>
+
+
+
+    <div id="regis">
+  <a href="{% url 'menu:view_cart' %}">ثبت سفارش ({{ cart_quantity | default:0}})</a>
+
+</div>
+
+
+
+    <div class="tab">
+<div class="scrollmenu">
+    <nav class="navbar">
+
+
+             <a href="#fast-food-section" class="nav-link active" >
+                 <img src="{% static 'images/burgur.png' %}" alt="Home Icon" class="nav-icon">
+                 ساندویچ
+             </a>
+        <a href="#dish-section" class="nav-link">
+        <img src="{% static 'images/dish.png' %}" alt="Home Icon" class="nav-icon">
+        غدای پرسی
+    </a>
+         <a href="#drinks-section" class="nav-link">
+                 <img src="{% static 'images/drink.png' %}" alt="Home Icon" class="nav-icon">
+                 نوشیدنی
+        </a>
+
+        <a href="#salad-section" class="nav-link">
+                 <img src="{% static 'images/drink.png' %}" alt="Home Icon" class="nav-icon">
+                 سالاد
+             </a>
+        <a href="#vege-section" class="nav-link">
+                 <img src="{% static 'images/drink.png' %}" alt="Home Icon" class="nav-icon">
+                 پاستا
+             </a>
+        <a href="#desert-section" class="nav-link">
+                 <img src="{% static 'images/drink.png' %}" alt="Home Icon" class="nav-icon">
+                 اسموتی
+             </a>
+
+</nav>
+   </div>
+   </div>
+    <section class="featured" id="fast-food-section">
+    <br>
+        <div class="container">
+            <div class="products-grid">
+                 <h2 class="section-title">ساندویچ</h2>
+                {% for item in category_items.fast_food %}
+
+                <div class="product-card" >
+                    <h3 class="product-title">{{ item.name }}</h3>
+                    {% if item.image and item.image.url %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}"
+                     onerror="this.onerror=null;this.src='{% static 'images/default.png' %}';"
+                         class="product-image">
+                    {% else %}
+                    <img src="{% static 'images/default.png' %}" alt="Default food image">
+                    {% endif %}
+
+                        <div class="product-details-tabs">
+                            <button class="description-btn">
+
+                                <i class="description-text">  مخلفات ▽</i>
+                            </button>
+                            <div class="description-content">
+                            <p>{{ item.description }}</p>
+                            </div>
+                        </div>
+
+                    <br>
+
+                    <form action="{% url 'menu:add_to_cart' pk=item.pk %}" method="post" class="add-to-cart-form">
+                        <div class="product-price">
+                            تومان {{ item.price|intcomma }}
+                        </div>
+                        {% csrf_token %}
+
+                        <button type="button" class="add-to-cart order-btn" onclick="toggleInputs(this)">
+                            <a>+</a>افزودن
+                        </button>
+
+                        <div class="num-input" style="display:none">
+                            <button type="button" class="negative"
+                                    onclick="this.parentNode.querySelector('[type=number]').stepDown();"> –
+                            </button>
+
+                            <label>
+                                <input type="number"  name="quantity" min="1" max="10" value="1">
+                            </label>
+
+                            <button type="button" class="positive"
+                              onclick="this.parentNode.querySelector('[type=number]').stepUp();">  +
+                            </button>
+                        </div >
+
+
+
+
+                        <div class="additional-price" style="display:none">
+                        {% for additional in item.additionals.all %}
+                            <div class="additional-item">
+                                <div class="additional-option">
+                                {{ additional.label }}
+                                    <div>
+                                        +{{ additional.price|intcomma }} تومان
+                                    </div>
+                                </div>
+
+                                <div class="additional-controls">
+                                    <button type="button" class="down"
+                            onclick="this.parentNode.parentNode.querySelector('[type=number]').stepDown();">▼</button>
+                                    <label class="additional_quantity">
+                                        <input type="number" name="additional_{{ additional.id }}" min="0" max="10"
+                                               value="0">
+                                    </label>
+                                    <button type="button" class="up"
+                            onclick="this.parentNode.parentNode.querySelector('[type=number]').stepUp();">▲</button>
+                                </div>
+                              </div>
+                        {% endfor %}
+
+                        <button type="submit" class="add-to-cart-2" style="display:none">افزودن
+                        </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section >
+
+
+    <section class="featured" id="dish-section">
+    <br>
+    <br>
+    <br>
+        <div class="container">
+
+            <div class="products-grid">
+                  <h2 class="section-title">غذای پرسی</h2>
+                {% for item in category_items.dish %}
+
+               <div class="product-card" >
+                    <h3 class="product-title">{{ item.name }}</h3>
+                    {% if item.image and item.image.url %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}"
+                     onerror="this.onerror=null;this.src='{% static 'images/default.png' %}';"
+                         class="product-image">
+                    {% else %}
+                    <img src="{% static 'images/default.png' %}" alt="Default food image">
+                    {% endif %}
+
+                        <div class="product-details-tabs">
+                            <button class="description-btn">
+
+                                <i class="description-text">  مخلفات ▽</i>
+                            </button>
+                            <div class="description-content">
+                            <p>{{ item.description }}</p>
+                            </div>
+                        </div>
+
+                    <br>
+
+                    <form action="{% url 'menu:add_to_cart' pk=item.pk %}" method="post" class="add-to-cart-form">
+                        <div class="product-price">
+                            تومان {{ item.price|intcomma }}
+                        </div>
+                        {% csrf_token %}
+
+                        <button type="button" class="add-to-cart order-btn" onclick="toggleInputs(this)">
+                            <a>+</a>افزودن
+                        </button>
+
+                        <div class="num-input" style="display:none">
+                            <button type="button" class="negative"
+                                    onclick="this.parentNode.querySelector('[type=number]').stepDown();"> –
+                            </button>
+
+                            <label>
+                                <input type="number"  name="quantity" min="1" max="10" value="1">
+                            </label>
+
+                            <button type="button" class="positive"
+                              onclick="this.parentNode.querySelector('[type=number]').stepUp();">  +
+                            </button>
+                        </div >
+
+
+
+
+                        <div class="additional-price" style="display:none">
+                        {% for additional in item.additionals.all %}
+                            <div class="additional-item">
+                                <div class="additional-option">
+                                {{ additional.label }}
+                                    <div>
+                                        +{{ additional.price|intcomma }} تومان
+                                    </div>
+                                </div>
+
+                                <div class="additional-controls">
+                                    <button type="button" class="down"
+                            onclick="this.parentNode.parentNode.querySelector('[type=number]').stepDown();">▼</button>
+                                    <label class="additional_quantity">
+                                        <input type="number" name="additional_{{ additional.id }}" min="0" max="10"
+                                               value="0">
+                                    </label>
+                                    <button type="button" class="up"
+                            onclick="this.parentNode.parentNode.querySelector('[type=number]').stepUp();">▲</button>
+                                </div>
+                              </div>
+                        {% endfor %}
+
+                        </div>
+                        <button type="submit" class="add-to-cart-2" style="display:none">افزودن
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section >
+
+
+    <section class="featured" id="drinks-section">
+    <br>
+    <br>
+    <br>
+        <div class="container">
+            <h2 class="section-title">نوشیدنی</h2>
+
+            <div class="products-grid">
+                {% for item in category_items.drink %}
+
+               <div class="product-card" >
+                    <h3 class="product-title">{{ item.name }}</h3>
+                    {% if item.image and item.image.url %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}"
+                     onerror="this.onerror=null;this.src='{% static 'images/default.png' %}';"
+                         class="product-image">
+                    {% else %}
+                    <img src="{% static 'images/default.png' %}" alt="Default food image">
+                    {% endif %}
+
+                        <div class="product-details-tabs">
+                            <button class="description-btn">
+
+                                <i class="description-text">  مخلفات ▽</i>
+                            </button>
+                            <div class="description-content">
+                            <p>{{ item.description }}</p>
+                            </div>
+                        </div>
+
+                    <br>
+
+                    <form action="{% url 'menu:add_to_cart' pk=item.pk %}" method="post" class="add-to-cart-form">
+                        <div class="product-price">
+                            تومان {{ item.price|intcomma }}
+                        </div>
+                        {% csrf_token %}
+
+                        <button type="button" class="add-to-cart order-btn" onclick="toggleInputs(this)">
+                            <a>+</a>افزودن
+                        </button>
+
+                        <div class="num-input" style="display:none">
+                            <button type="button" class="negative"
+                                    onclick="this.parentNode.querySelector('[type=number]').stepDown();"> –
+                            </button>
+
+                            <label>
+                                <input type="number"  name="quantity" min="1" max="10" value="1">
+                            </label>
+
+                            <button type="button" class="positive"
+                              onclick="this.parentNode.querySelector('[type=number]').stepUp();">  +
+                            </button>
+                        </div >
+
+
+
+
+                        <div class="additional-price" style="display:none">
+                        {% for additional in item.additionals.all %}
+                            <div class="additional-item">
+                                <div class="additional-option">
+                                {{ additional.label }}
+                                    <div>
+                                        +{{ additional.price|intcomma }} تومان
+                                    </div>
+                                </div>
+
+                                <div class="additional-controls">
+                                    <button type="button" class="down"
+                            onclick="this.parentNode.parentNode.querySelector('[type=number]').stepDown();">▼</button>
+                                    <label class="additional_quantity">
+                                        <input type="number" name="additional_{{ additional.id }}" min="0" max="10"
+                                               value="0">
+                                    </label>
+                                    <button type="button" class="up"
+                            onclick="this.parentNode.parentNode.querySelector('[type=number]').stepUp();">▲</button>
+                                </div>
+                              </div>
+                        {% endfor %}
+
+                        </div>
+                        <button type="submit" class="add-to-cart-2" style="display:none">افزودن
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section >
+
+
+
+    <section class="featured" id="salad-section">
+    <br>
+    <br>
+    <br>
+        <div class="container">
+            <h2 class="section-title">سالاد</h2>
+
+            <div class="products-grid">
+                {% for item in category_items.salad %}
+
+               <div class="product-card" >
+                    <h3 class="product-title">{{ item.name }}</h3>
+                    {% if item.image and item.image.url %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}"
+                     onerror="this.onerror=null;this.src='{% static 'images/default.png' %}';"
+                         class="product-image">
+                    {% else %}
+                    <img src="{% static 'images/default.png' %}" alt="Default food image">
+                    {% endif %}
+
+                        <div class="product-details-tabs">
+                            <button class="description-btn">
+
+                                <i class="description-text">  مخلفات ▽</i>
+                            </button>
+                            <div class="description-content">
+                            <p>{{ item.description }}</p>
+                            </div>
+                        </div>
+
+                    <br>
+
+                    <form action="{% url 'menu:add_to_cart' pk=item.pk %}" method="post" class="add-to-cart-form">
+                        <div class="product-price">
+                            تومان {{ item.price|intcomma }}
+                        </div>
+                        {% csrf_token %}
+
+                        <button type="button" class="add-to-cart order-btn" onclick="toggleInputs(this)">
+                            <a>+</a>افزودن
+                        </button>
+
+                        <div class="num-input" style="display:none">
+                            <button type="button" class="negative"
+                                    onclick="this.parentNode.querySelector('[type=number]').stepDown();"> –
+                            </button>
+
+                            <label>
+                                <input type="number"  name="quantity" min="1" max="10" value="1">
+                            </label>
+
+                            <button type="button" class="positive"
+                              onclick="this.parentNode.querySelector('[type=number]').stepUp();">  +
+                            </button>
+                        </div >
+
+
+
+
+                        <div class="additional-price" style="display:none">
+                        {% for additional in item.additionals.all %}
+                            <div class="additional-item">
+                                <div class="additional-option">
+                                {{ additional.label }}
+                                    <div>
+                                        +{{ additional.price|intcomma }} تومان
+                                    </div>
+                                </div>
+
+                                <div class="additional-controls">
+                                    <button type="button" class="down"
+                            onclick="this.parentNode.parentNode.querySelector('[type=number]').stepDown();">▼</button>
+                                    <label class="additional_quantity">
+                                        <input type="number" name="additional_{{ additional.id }}" min="0" max="10"
+                                               value="0">
+                                    </label>
+                                    <button type="button" class="up"
+                            onclick="this.parentNode.parentNode.querySelector('[type=number]').stepUp();">▲</button>
+                                </div>
+                              </div>
+                        {% endfor %}
+
+                        </div>
+                        <button type="submit" class="add-to-cart-2" style="display:none">افزودن
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section >
+
+
+    <section class="featured" id="vege-section">
+    <br>
+    <br>
+    <br>
+        <div class="container">
+            <h2 class="section-title">پاستا</h2>
+
+            <div class="products-grid">
+                {% for item in category_items.vegetarian %}
+
+                <div class="product-card" >
+                    <h3 class="product-title">{{ item.name }}</h3>
+                    {% if item.image and item.image.url %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}"
+                     onerror="this.onerror=null;this.src='{% static 'images/default.png' %}';"
+                         class="product-image">
+                    {% else %}
+                    <img src="{% static 'images/default.png' %}" alt="Default food image">
+                    {% endif %}
+
+                        <div class="product-details-tabs">
+                            <button class="description-btn">
+
+                                <i class="description-text">  مخلفات ▽</i>
+                            </button>
+                            <div class="description-content">
+                            <p>{{ item.description }}</p>
+                            </div>
+                        </div>
+
+                    <br>
+
+                    <form action="{% url 'menu:add_to_cart' pk=item.pk %}" method="post" class="add-to-cart-form">
+                        <div class="product-price">
+                            تومان {{ item.price|intcomma }}
+                        </div>
+                        {% csrf_token %}
+
+                        <button type="button" class="add-to-cart order-btn" onclick="toggleInputs(this)">
+                            <a>+</a>افزودن
+                        </button>
+
+                        <div class="num-input" style="display:none">
+                            <button type="button" class="negative"
+                                    onclick="this.parentNode.querySelector('[type=number]').stepDown();"> –
+                            </button>
+
+                            <label>
+                                <input type="number"  name="quantity" min="1" max="10" value="1">
+                            </label>
+
+                            <button type="button" class="positive"
+                              onclick="this.parentNode.querySelector('[type=number]').stepUp();">  +
+                            </button>
+                        </div >
+
+
+
+
+                        <div class="additional-price" style="display:none">
+                        {% for additional in item.additionals.all %}
+                            <div class="additional-item">
+                                <div class="additional-option">
+                                {{ additional.label }}
+                                    <div>
+                                        +{{ additional.price|intcomma }} تومان
+                                    </div>
+                                </div>
+
+                                <div class="additional-controls">
+                                    <button type="button" class="down"
+                            onclick="this.parentNode.parentNode.querySelector('[type=number]').stepDown();">▼</button>
+                                    <label class="additional_quantity">
+                                        <input type="number" name="additional_{{ additional.id }}" min="0" max="10"
+                                               value="0">
+                                    </label>
+                                    <button type="button" class="up"
+                            onclick="this.parentNode.parentNode.querySelector('[type=number]').stepUp();">▲</button>
+                                </div>
+                              </div>
+                        {% endfor %}
+
+                        </div>
+                        <button type="submit" class="add-to-cart-2" style="display:none">افزودن
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section >
+
+
+
+    <section class="featured" id="desert-section">
+    <br>
+    <br>
+    <br>
+        <div class="container">
+            <h2 class="section-title">اسموتی</h2>
+
+            <div class="products-grid">
+                {% for item in category_items.desert %}
+
+                <div class="product-card" >
+                    <h3 class="product-title">{{ item.name }}</h3>
+                    {% if item.image and item.image.url %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}"
+                     onerror="this.onerror=null;this.src='{% static 'images/default.png' %}';"
+                         class="product-image">
+                    {% else %}
+                    <img src="{% static 'images/default.png' %}" alt="Default food image">
+                    {% endif %}
+
+                        <div class="product-details-tabs">
+                            <button class="description-btn">
+
+                                <i class="description-text">  مخلفات ▽</i>
+                            </button>
+                            <div class="description-content">
+                            <p>{{ item.description }}</p>
+                            </div>
+                        </div>
+
+                    <br>
+
+                    <form action="{% url 'menu:add_to_cart' pk=item.pk %}" method="post" class="add-to-cart-form">
+                        <div class="product-price">
+                            تومان {{ item.price|intcomma }}
+                        </div>
+                        {% csrf_token %}
+
+                        <button type="button" class="add-to-cart order-btn" onclick="toggleInputs(this)">
+                            <a>+</a>افزودن
+                        </button>
+
+                        <div class="num-input" style="display:none">
+                            <button type="button" class="negative"
+                                    onclick="this.parentNode.querySelector('[type=number]').stepDown();"> –
+                            </button>
+
+                            <label>
+                                <input type="number"  name="quantity" min="1" max="10" value="1">
+                            </label>
+
+                            <button type="button" class="positive"
+                              onclick="this.parentNode.querySelector('[type=number]').stepUp();">  +
+                            </button>
+                        </div >
+
+
+
+
+                        <div class="additional-price" style="display:none">
+                        {% for additional in item.additionals.all %}
+                            <div class="additional-item">
+                                <div class="additional-option">
+                                {{ additional.label }}
+                                    <div>
+                                        +{{ additional.price|intcomma }} تومان
+                                    </div>
+                                </div>
+
+                                <div class="additional-controls">
+                                    <button type="button" class="down"
+                            onclick="this.parentNode.parentNode.querySelector('[type=number]').stepDown();">▼</button>
+                                    <label class="additional_quantity">
+                                        <input type="number" name="additional_{{ additional.id }}" min="0" max="10"
+                                               value="0">
+                                    </label>
+                                    <button type="button" class="up"
+                            onclick="this.parentNode.parentNode.querySelector('[type=number]').stepUp();">▲</button>
+                                </div>
+                              </div>
+                        {% endfor %}
+
+                        </div>
+                        <button type="submit" class="add-to-cart-2" style="display:none">افزودن
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section >
+
+
+<footer class="site-footer">
+  <div class="footer-content">
+    <!-- Logo and brief description -->
+    <div class="footer-brand">
+      <img src="{% static 'images/logo.png' %}" alt="Company Logo" class="footer-logo" width="120">
+      <p class="footer-tagline">ارتباط با پشتیبانی</p>
+    </div>
+
+    <!-- Navigation links -->
+    <div class="footer-nav">
+      <div class="footer-links">
+        <p><a style="background-color:#1b8da7;" href="https://t.me/FIENIEL">tel</a>
+            <a href="https://wa.me/+989910418202">whatsapp</a></p>
+        <p></p>
+      </div>
+    </div>
+
+    <!-- Social media links -->
+    <div class="footer-social">
+      <a href="#" aria-label="Facebook"><i class="icon-facebook"></i></a>
+      <a href="#" aria-label="Twitter"><i class="icon-twitter"></i></a>
+      <a href="#" aria-label="Instagram"><i class="icon-instagram"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="icon-linkedin"></i></a>
+    </div>
+
+    <!-- Copyright notice -->
+    <div class="footer-copyright">
+      <p>&copy; تمامی حقوق سایت محفوظ است</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+ <script>
+ // Show/hide registration element on scroll
+(function() {
+  const regis = document.getElementById("regis");
+
+  function handleRegistrationScroll() {
+    if (window.scrollY > 20) {
+      regis.style.bottom = "0";
+    } else {
+      regis.style.bottom = "-100px";
+    }
+  }
+
+  window.addEventListener('scroll', handleRegistrationScroll);
+})();
+
+
+// Navbar smooth scrolling and highlighting
+(function() {
+  document.addEventListener('DOMContentLoaded', function() {
+    const navbar = document.querySelector('.scrollmenu');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section');
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+
+        const targetPosition = targetSection.offsetTop - navbar.offsetHeight;
+
+        window.scrollTo({
+          top: targetPosition,
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    function highlightActiveSection() {
+      const scrollPosition = window.scrollY + navbar.offsetHeight;
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+
+        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+          const id = section.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }
+
+    window.addEventListener('scroll', highlightActiveSection);
+    highlightActiveSection();
+  });
+})();
+
+// Toggle quantity input and second add button
+function toggleInputs(button) {
+  const form = button.closest('form');
+  const numInput = form.querySelector('.num-input');
+  const addToCart2 = form.querySelector('.add-to-cart-2');
+  const additionalOption = form.querySelector('.additional-option');
+  const additionalPrice = form.querySelector('.additional-price');
+
+  // Always show these if they exist
+  if (numInput) numInput.style.display = 'block';
+  if (addToCart2) addToCart2.style.display = 'inline-block';
+
+  // Only try to show these if they exist
+  if (additionalOption) additionalOption.style.display = 'block';
+  if (additionalPrice) additionalPrice.style.display = 'inline';
+
+  button.style.display = 'none';
+}
+
+// Toggle product descriptions
+document.addEventListener('DOMContentLoaded', function() {
+    const descriptionToggles = document.querySelectorAll('.description-btn');
+
+    descriptionToggles.forEach(toggle => {
+        toggle.addEventListener('click', function() {
+            const content = this.nextElementSibling;
+
+            // Toggle the expanded class
+            content.classList.toggle('expanded');
+
+            // Toggle the active class on the button
+            this.classList.toggle('active');
+
+            // Change the icon/text if needed
+            const textElement = this.querySelector('.description-text');
+            if (content.classList.contains('expanded')) {
+                textElement.textContent = textElement.textContent.replace('▽', '△');
+            } else {
+                textElement.textContent = textElement.textContent.replace('△', '▽');
+            }
+        });
+    });
+});
+ </script>
+
+{% endblock %}

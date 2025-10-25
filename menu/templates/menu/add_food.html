@@ -1,0 +1,52 @@
+
+{% load static %}
+
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Food Item | Menu Management</title>
+         <link rel="stylesheet" href="{% static 'css/add_food.css' %}">
+    <style>
+  @font-face {
+    font-family: 'Samim';
+    src: url("{% static 'fonts/Samim.woff2' %}") format('woff2'),
+         url("{% static 'fonts/Samim.woff' %}") format('woff');
+    font-display: swap;
+  }
+</style>
+
+</head>
+{% if user.is_staff %}
+<body>
+    <div class="container">
+        <div class="form-card">
+            <a href="javascript:history.back()" class="back-to-menu">×</a>
+
+
+            <div class="form-header">
+                <h2>اضافه کردن غدای جدید</h2>
+                <p>برای اضافه کردن غدای جدید فرم های زیر را پر کنید</p>
+            </div>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Food Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% else %}
+<script>
+    window.location.href = "{% url 'menu:not-found' %}";
+
+</script>
+{% endif %}
+</body>
+</html>
+{% endblock %}

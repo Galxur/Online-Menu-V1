@@ -1,0 +1,909 @@
+/* Cart Page Styling */
+
+
+html {
+ direction: rtl;
+            scroll-behavior: smooth; /* Enables smooth scrolling for the whole page */
+        }
+        * {
+            box-sizing: border-box;
+            font-family: 'Samim', sans-serif;
+        }
+body {
+            background-color:#ad623d;
+
+}
+
+.cart-container {
+
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    direction: rtl;
+    color: #333;
+    margin: 0 auto;
+    padding: 10px;
+    margin-left:15px;
+}
+
+.cart-header {
+    color: #e6e8e2;
+
+    border-bottom: 2px solid #e6e8e2; /* Light blue */
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+
+
+
+.cart-table {
+
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 2rem;
+    background: #f5cca0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+.cart-table thead {
+
+     display: none;
+}
+
+.cart-table tr {
+
+        display: block;
+
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+
+.tr-separator{
+border-top:20px outset #903A1A;
+
+}
+
+  .cart-table td {
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: none;
+        padding: 0.5rem 0;
+    }
+
+    .cart-table td::before {
+
+        content: attr(data-label);
+        font-weight: 500;
+        color: #66404d; /* Swamp green */
+        margin-right: 1rem;
+    }
+
+.cart-item-image {
+
+ background-position:right;
+            position:right;
+            content-align:right;
+    border-radius: 4px;
+    width:70px;
+    height:70px;
+
+    margin-top:30px;
+
+    border: 1px solid #d1e7dd; /* Light green border */
+}
+
+.cart-item-info {
+    padding-left: 1rem;
+}
+
+.cart-item-title {
+    color: #66404d; /* Swamp green */
+    margin-bottom: 0.3rem;
+    font-size:17px;
+}
+
+
+#regis {
+  background-color: #d7ccbb;
+  position: fixed;
+  bottom: 0px; /* Starts hidden below the screen */
+  left: 0;
+  width: 100%;
+  border-top: 1px solid black;
+  padding:10px;
+  text-align:center;
+  display:flex;
+  transition: bottom 0.3s; /* Animate 'bottom' instead of 'top' */
+  z-index: 1000;
+}
+
+#regis a {
+font-size:20px;
+color:E8E7E8;
+
+  width:90%;
+  margin-left:5%;
+  background-color:#87542f;
+border: 1px solid black;
+  text-align: center;
+  border-radius:10px;
+  padding:  8px 15px;
+  text-decoration: none;
+
+}
+
+
+
+.cart-item-desc {
+    color: #555;
+    font-size: 1rem;
+}
+
+.quantity-input {
+    width: 60px;
+    text-align: center;
+    border: 1px solid #a8d8ea; /* Light blue */
+    border-radius: 4px;
+    padding: 0.3rem;
+
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-update {
+    background-color: #CB7655;
+    color: white;
+    text-decoration:none;
+    font-size:15px;
+}
+
+.btn-update:hover {
+    background-color: #8bb9bf;
+}
+
+.btn-remove {
+        border-bottom:3px solid #864d40;
+margin-bottom:10px;
+    background-color:#CB7655;
+    color: #721c24;
+}
+
+.btn-remove:hover {
+    background-color: #f1b0b7;
+}
+
+.btn-continue {
+    background-color: #d1e7dd; /* Light green */
+    color: #66404d; /* Swamp green */
+    border: 1px solid #66404d;
+}
+
+.btn-continue:hover {
+    background-color: #a3cfbb;
+}
+
+.btn-checkout {
+    background-color: #66404d; /* Swamp green */
+    color: white;
+    padding: 0.7rem 1.5rem;
+    font-size: 1.1rem;
+}
+
+.btn-checkout:hover {
+    background-color: #1e3f12;
+}
+
+.cart-summary1 {
+background-color:#f5cca0;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+
+
+
+
+.cart-summary2 {
+    background-color:#d6764b;
+
+border-bottom: 2px groove black;
+margin-top:30px;
+    margin-bottom:90px;
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.cart-total {
+    border-bottom:2px outset black;
+    font-size: 1.3rem;
+    color: #e6e8e2;
+    font-weight: 600;
+}
+
+
+
+.continue {
+text-decoration:none;
+font-size:20px;
+border-radius:20px;
+
+    weight:200px;
+    padding-top:30px;
+    margin-top:50%;
+    margin-bottom:50%;
+    padding:15px;
+}
+
+.empty-cart-message {
+    background-color: #e2f3f8; /* Very light blue */
+    border-left: 4px solid #a8d8ea; /* Light blue */
+    padding: 1.5rem;
+    border-radius: 4px;
+}
+
+.empty-cart-link {
+    color: #66404d; /* Swamp green */
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.empty-cart-link:hover {
+    text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .cart-table thead {
+
+        display: none;
+    }
+
+    .cart-table tr {
+
+        display: block;
+
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+
+.tr-separator{
+border-top:20px outset #903A1A;
+
+}
+    .cart-table td {
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: none;
+        padding: 0.5rem 0;
+    }
+
+    .cart-table td::before {
+
+        content: attr(data-label);
+        font-weight: 500;
+        color: #66404d; /* Swamp green */
+        margin-right: 1rem;
+    }
+}
+    .cart-item-cell {
+        border-radius:10px;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top:10px;
+    }
+
+    .quantity-form {
+        flex-direction: row;
+        align-items: center;
+}
+input[type=number] {
+    text-align:center;
+    padding:6px;
+    font-size:18px;
+    border:none;
+    background:rgb(250,250,250);
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  margin: 0;
+}
+
+
+.trash-bin {
+width:20px;
+
+padding:0;
+height:20px;
+}
+
+
+.messages {
+    list-style: none;
+    padding: 0;
+
+    background-color: #d4edda; /* Light green background */
+
+
+    z-index: 9999; /* Ensure messages are on top of everything */
+    border-radius:8px;
+}
+
+/* Individual message items */
+.messages li {
+    display: block; /* Each message on its own line */
+    margin: 10px auto; /* Center the message horizontally */
+    padding: 8px 16px; /* Add padding for better readability */
+    border-radius: 5px; /* Rounded corners */
+    font-size: 1rem; /* Font size */
+}
+
+/* Success message style */
+.messages .success {
+    color: #155724; /* Dark green text */
+}
+
+ .product-image {
+            max-height: 85px;
+            max-weight:85px;
+            margin-top:20px;
+            padding:10px;
+            background-color: #BC6E58;
+            border-radius:5px;
+            background-position: center;
+            position:center;
+            content-align:center;
+        }
+
+.tab {
+    overflow: hidden;
+    position: sticky;
+z-index:400;
+    justify-content: center;
+}
+
+
+
+div.scrollmenu {
+gap:30px;
+
+padding-top:10px;
+border-radius:5px;
+background-color:#903A1A;
+display: flex;
+z-index:100;
+padding-bottom:30px;
+overflow: auto;
+    padding-right:12px;
+
+white-space: nowrap;
+}
+
+
+
+
+div.scrollmenu a {
+  display: inline-grid;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+
+  color: black;
+background-color:#BF7762;
+border-radius:10px;
+padding:8px 15px 8px 15px;
+
+  text-align: center;
+  text-decoration: none;
+}
+
+   .navbar a {
+
+    padding: 4px 8px;
+            text-decoration: none;
+            color: #7F7F7F;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+
+.num-input {
+padding:0 auto;
+}
+
+input[type=number] {
+    text-align:center;
+    padding:0 auto;
+    font-size:18px;
+    border:none;
+    background-color:#EDC095;
+  -moz-appearance: textfield;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+
+.empty-cart-link {
+text-decoration:none;
+color:#E20074;
+}
+
+.arrow {
+font-size:20px;
+margin-top:-20px;
+}
+
+.conformation {
+padding-bottom:30px;
+}
+
+
+.additional-option {
+    margin: 10px 0;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 5px;
+}
+
+.additional-option label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.toggle-additional-btn{
+font-style: italic;
+background-color:inherit;
+margin-top:10px;
+border:none;
+border-bottom:2px solid #864d40;
+color:#66404d;
+font-size:17px;
+margin-left:90%;
+}
+
+.label-price-additional {
+border-radius:8px;
+margin : 0 5px;
+background-color:#bb7f6c;
+color:#16270f;
+
+}
+
+.additional-confirm-button {
+background-color:#864d40;
+margin : 0 5px;
+margin-top:-5px;
+margin-bottom:5px;
+
+}
+
+.positive{
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+
+ font-size: 22px;
+padding: 0px 10px;
+border:1px solid white;
+border-radius:10px;
+
+}
+
+.title-des-dri {
+    color: #e6e8e2;
+font-size:22px;
+font-weight:400;
+padding-right:10px;
+padding-bottom:5px;
+border-bottom:2px groove #e6e8e2;
+
+}
+
+
+.message-box {
+padding:8px;
+border:3px groove #555;
+width:100%;
+height:30%;
+background-color:#8a3716;;
+border-radius:8px;
+font-size:18px;
+color:#e6e8e2;
+margin-top:5px;
+}
+
+.text-textbox {
+color:#e6e8e2;
+
+}
+
+.btn-primary {
+font-size:20px;
+color:#E8E7E8;
+
+  width:90%;
+  margin-right:5%;
+  background-color:#87542f;
+    /*background-color: #66404d;  Swamp green */
+
+border: 1px solid black;
+  text-align: center;
+  border-radius:10px;
+  padding:  8px 15px;
+  text-decoration: none;
+}
+
+
+ #triggerButton {
+            padding: 10px 20px;
+            font-size: 18px;
+  background-color:#87542f;
+
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #triggerButton:hover {
+            background-color: #45a049;
+        }
+
+.card {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+             transform: translate(-50%, -50%) scale(0.8);
+            width: 110%;
+            height:60%;
+            background-color: #903A1A;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 20px;
+            z-index: 1000;
+              transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+          .card.active {
+            display: block;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .card-header {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #e6e8e2;;
+        }
+
+        .card-content {
+            margin-bottom: 15px;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+
+            color: #e6e8e2;
+            font-size:19px;
+            padding-bottom:10px;
+            border-bottom:1px solid #e6e8e2;
+        }
+
+        .pay-btn {
+            padding: 18px 16px;
+  background-color:#b86324;
+
+            color: #e4e4e4;
+            border: none;
+width:37%;
+margin-left:5%;
+margin-right:5%;
+font-size:18px;
+            border-radius: 12px;
+            display:inline-block;
+            cursor: pointer;
+              position:bottom;
+               text-align: center;
+                vertical-align: middle;
+            transition: background-color 0.2s ease;
+        }
+
+.close-btn {
+            padding: 18px 16px;
+  background-color:#b84024;
+
+            color: #e4e4e4;
+            border: none;
+width:37%;
+margin-left:5%;
+margin-right:5%;
+font-size:18px;
+            border-radius: 12px;
+            display:inline-block;
+            cursor: pointer;
+              position:bottom;
+               text-align: center;
+                vertical-align: middle;
+            transition: background-color 0.2s ease;
+        }
+
+.pay-total-price {
+padding-top:15px;
+            color: #bed591;;
+font-size:20px;
+font-weight:550;
+            border-top:1px solid #e6e8e2;
+
+}
+
+
+
+
+    .loadingspinner {
+  --square: 40px;
+  --offset: 50px;
+  --duration: 2.5s;
+  --delay: 0.2s;
+  --timing-function: ease-in-out;
+  --in-duration: 0.4s;
+  --in-delay: 0.1s;
+  --in-timing-function: ease-out;
+  width: calc( 3 * var(--offset) + var(--square));
+  height: calc( 2 * var(--offset) + var(--square));
+  padding: 0px;
+      top:170px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 10px;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.hidden {
+  display: none;
+}
+
+.loadingspinner div {
+  display: inline-block;
+  background: darkorange;
+  border: none;
+  border-radius: 2px;
+  width: var(--square);
+  height: var(--square);
+  position: absolute;
+  padding: 0px;
+  margin: 0px;
+  font-size: 6pt;
+  color: black;
+}
+
+.loadingspinner #square1 {
+  left: calc( 0 * var(--offset) );
+  top: calc( 0 * var(--offset) );
+  animation: square1 var(--duration) var(--delay) var(--timing-function) infinite,
+               squarefadein var(--in-duration) calc(1 * var(--in-delay)) var(--in-timing-function) both;
+}
+
+.loadingspinner #square2 {
+  left: calc( 0 * var(--offset) );
+  top: calc( 1 * var(--offset) );
+  animation: square2 var(--duration) var(--delay) var(--timing-function) infinite,
+              squarefadein var(--in-duration) calc(1 * var(--in-delay)) var(--in-timing-function) both;
+}
+
+.loadingspinner #square3 {
+  left: calc( 1 * var(--offset) );
+  top: calc( 1 * var(--offset) );
+  animation: square3 var(--duration) var(--delay) var(--timing-function) infinite,
+               squarefadein var(--in-duration) calc(2 * var(--in-delay)) var(--in-timing-function) both;
+}
+
+.loadingspinner #square4 {
+  left: calc( 2 * var(--offset) );
+  top: calc( 1 * var(--offset) );
+  animation: square4 var(--duration) var(--delay) var(--timing-function) infinite,
+               squarefadein var(--in-duration) calc(3 * var(--in-delay)) var(--in-timing-function) both;
+}
+
+.loadingspinner #square5 {
+  left: calc( 3 * var(--offset) );
+  top: calc( 1 * var(--offset) );
+  animation: square5 var(--duration) var(--delay) var(--timing-function) infinite,
+               squarefadein var(--in-duration) calc(4 * var(--in-delay)) var(--in-timing-function) both;
+}
+
+@keyframes square1 {
+  0% {
+    left: calc( 0 * var(--offset) );
+    top: calc( 0 * var(--offset) );
+  }
+
+  8.333% {
+    left: calc( 0 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  100% {
+    left: calc( 0 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+}
+
+@keyframes square2 {
+  0% {
+    left: calc( 0 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  8.333% {
+    left: calc( 0 * var(--offset) );
+    top: calc( 2 * var(--offset) );
+  }
+
+  16.67% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 2 * var(--offset) );
+  }
+
+  25.00% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  83.33% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  91.67% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 0 * var(--offset) );
+  }
+
+  100% {
+    left: calc( 0 * var(--offset) );
+    top: calc( 0 * var(--offset) );
+  }
+}
+
+@keyframes square3 {
+  0%,100% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  16.67% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  25.00% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 0 * var(--offset) );
+  }
+
+  33.33% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 0 * var(--offset) );
+  }
+
+  41.67% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  66.67% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  75.00% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 2 * var(--offset) );
+  }
+
+  83.33% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 2 * var(--offset) );
+  }
+
+  91.67% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+}
+
+@keyframes square4 {
+  0% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  33.33% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  41.67% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 2 * var(--offset) );
+  }
+
+  50.00% {
+    left: calc( 3 * var(--offset) );
+    top: calc( 2 * var(--offset) );
+  }
+
+  58.33% {
+    left: calc( 3 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  100% {
+    left: calc( 3 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+}
+
+@keyframes square5 {
+  0% {
+    left: calc( 3 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  50.00% {
+    left: calc( 3 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  58.33% {
+    left: calc( 3 * var(--offset) );
+    top: calc( 0 * var(--offset) );
+  }
+
+  66.67% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 0 * var(--offset) );
+  }
+
+  75.00% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  100% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+}
+
+@keyframes squarefadein {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.0;
+  }
+
+  100% {
+    transform: scale(1.0);
+    opacity: 1.0;
+  }
+}

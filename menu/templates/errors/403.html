@@ -1,0 +1,37 @@
+{% load static %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Title</title>
+     <link rel="stylesheet" href="{% static 'css/403.css' %}">
+<style>
+  @font-face {
+    font-family: 'Samim';
+    src: url("{% static 'fonts/Samim.woff2' %}") format('woff2'),
+         url("{% static 'fonts/Samim.woff' %}") format('woff');
+    font-display: swap;
+  }
+</style>
+    <!-- Other meta tags, links to stylesheets, or scripts can go here -->
+
+</head>
+<body>
+
+ <div class="page-container">
+    <img src="{% static 'images/background.jpg' %}" class="background">
+    <!-- Mobile version (with fruit image) -->
+    <div class="mobile-error">
+        <div class="error-container">
+            <div class="error-digit">3</div>
+            <img src="{% static 'images/403.png' %}" alt="Fruit" class="fruit-image">
+            <div class="error-digit">4</div>
+        </div>
+        <h1>شما به این قسمت از سایت دسترسی ندارید!</h1>
+        <h2><a href="{% url 'menu:menu' %}"> منو</a></h2>
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}

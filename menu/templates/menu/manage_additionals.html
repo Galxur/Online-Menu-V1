@@ -1,0 +1,76 @@
+{% load static %}
+
+
+<html lang="en">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اسم رستوران - Home</title>
+
+     <link rel="stylesheet" href="{% static 'css/add_food.css' %}">
+    <style>
+  @font-face {
+    font-family: 'Samim';
+    src: url("{% static 'fonts/Samim.woff2' %}") format('woff2'),
+         url("{% static 'fonts/Samim.woff' %}") format('woff');
+    font-display: swap;
+  }
+</style>
+</head>
+<body>
+
+<div class="messages">
+    <ul>
+      {% for message in messages %}
+
+    {% if 'success' in message.tags %}
+                <li class="success">{{ message }}</li>
+    {% endif %}
+{% endfor %}
+</ul>
+</div>
+
+{% if user.is_staff %}
+<div class="container">
+    <div class="form-card">
+        <a href="javascript:history.back()" class="back-to-menu">×</a>
+<h2 class="delete-title">حذف آپشن ها</h2>
+         {% for form in formset %}
+        {% if form.instance.id %}
+        <form method="post" action="{% url 'menu:food-additional-delete' form.instance.id %}" style="margin-top:5px;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">حذف "{{form.instance.label}}"</button>
+        </form>
+        {% endif %}
+        {% endfor %}
+        <div class="form-header">
+            <h2>مدیریت آپشن های</h2>
+            <h3>{{ food_item.name }}</h3>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ formset.management_form }}
+
+            {% for form in formset %}
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+                <div>{{ form.as_p }}</div>
+            </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">دخیره آپشن ها</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% else %}
+<script>
+    window.location.href = "{% url 'menu:not-found' %}";
+
+</script>
+{% endif %}
+
+</body>
+</html>

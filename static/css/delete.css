@@ -1,0 +1,122 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    display: flex;
+
+    min-height: 100vh;
+    direction: rtl;
+}
+
+/* Confirmation Card */
+.confirmation-container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+}
+
+.confirmation-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    transform: translateY(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+/* Icon */
+.confirmation-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    background-color: #fff6f6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.confirmation-icon svg {
+    width: 30px;
+    height: 30px;
+    color: #ff4d4f;
+}
+
+/* Text */
+.confirmation-title {
+    font-size: 1.5rem;
+    color: #333;
+    text-align: center;
+
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.confirmation-message {
+    color: #666;
+    text-align: center;
+
+    line-height: 1.6;
+    margin-bottom: 25px;
+    font-size: 1rem;
+}
+
+.confirmation-message strong {
+    color: #333;
+    font-weight: 600;
+}
+
+/* Buttons */
+.confirmation-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+        font-size:18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.confirm-btn {
+    background-color: #ff4d4f;
+    color: white;
+}
+
+
+.cancel-btn {
+ justify-content: right;
+    align-items: right;
+       font-size:25px;
+    color: red;
+}
+
+
+/* Responsive */
+@media (max-width: 480px) {
+    .confirmation-card {
+        padding: 20px;
+    }
+
+    .confirmation-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
